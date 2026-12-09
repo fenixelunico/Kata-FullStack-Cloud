@@ -1,0 +1,21 @@
+name: database
+services:
+  postgres:
+    image: postgres:17
+    container_name: kata-cloud-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: kata_cloud
+      POSTGRES_USER: kata_user
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-kata_local_2026}
+    ports:
+      - "5433:5432"
+    volumes:
+      - kata_cloud_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kata_user -d kata_cloud"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+volumes:
+  kata_cloud_data:
